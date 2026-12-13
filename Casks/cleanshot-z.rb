@@ -1,6 +1,6 @@
 cask "cleanshot-z" do
-  version "0.2.0"
-  sha256 "e7d78357d4b64272d30248d6b5145bc4ebbe18794297ce8f278a7275310ba253"
+  version "0.3.0"
+  sha256 "fe2b54b9e230c2858f7328a99c375eb6aa9ff725b2f4f680865d61dbd192dc54"
 
   url "https://github.com/esafirm/cleanshot-z/releases/download/v#{version}/Cleanshot-Z-#{version}.dmg"
   name "Cleanshot Z"
