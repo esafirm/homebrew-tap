@@ -17,12 +17,6 @@ cask "cleanshot-z" do
 
   app "Cleanshot Z.app"
 
-  # The app is signed with a self-signed certificate, so Gatekeeper would block the first launch.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Cleanshot Z.app"]
-  end
-
   uninstall quit: "com.nolambda.cleanshotz"
 
   zap trash: [
@@ -32,4 +26,9 @@ cask "cleanshot-z" do
     "~/Library/HTTPStorages/com.nolambda.cleanshotz.binarycookies",
     "~/Library/Preferences/com.nolambda.cleanshotz.plist",
   ]
+
+  caveats <<~EOS
+    Cleanshot Z is signed with a self-signed certificate, so macOS blocks the first launch.
+    Open it once, then click Open Anyway in System Settings > Privacy & Security.
+  EOS
 end
