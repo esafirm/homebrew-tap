@@ -6,7 +6,6 @@ class Okmock < Formula
   desc "HTTP(s) request mocker for Android (OkHttp) and Flutter (Dio)"
   homepage "https://github.com/esafirm/homebrew-tap"
   version "1.1.0"
-  bottle :unneeded
 
   on_macos do
     if Hardware::CPU.intel?
