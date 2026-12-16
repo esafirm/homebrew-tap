@@ -2,7 +2,6 @@
 class Gadb < Formula
   desc "Golang ADB wrapper providing all ADB features and more"
   homepage "https://github.com/esafirm/homebrew-tap"
-  version "1.2.1"
 
   if OS.mac?
     url "https://github.com/esafirm/gadb/releases/download/1.2.1/gadb_1.2.1_Darwin_x86_64.tar.gz"
@@ -16,5 +15,9 @@ class Gadb < Formula
 
   def install
     bin.install "gadb"
+  end
+
+  test do
+    assert_predicate bin/"gadb", :executable?
   end
 end
