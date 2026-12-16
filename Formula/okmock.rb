@@ -6,10 +6,16 @@ class Okmock < Formula
   desc "HTTP(s) request mocker for Android (OkHttp) and Flutter (Dio)"
   homepage "https://github.com/esafirm/homebrew-tap"
 
-  # There is no Apple silicon build, so Apple silicon Macs run the Intel one through Rosetta.
-  if OS.mac?
-    url "https://github.com/esafirm/okmock/releases/download/1.1.0/okmock_1.1.0_Darwin_x86_64.tar.gz"
-    sha256 "ad7791eb289cea8fb9022c1f8cd8a34a5c83e72576f6008cea4d5066d894cdba"
+  on_macos do
+    on_intel do
+      url "https://github.com/esafirm/okmock/releases/download/1.1.0/okmock_1.1.0_Darwin_x86_64.tar.gz"
+      sha256 "ad7791eb289cea8fb9022c1f8cd8a34a5c83e72576f6008cea4d5066d894cdba"
+    end
+    # There is no Apple silicon build, so Apple silicon Macs run the Intel one through Rosetta.
+    on_arm do
+      url "https://github.com/esafirm/okmock/releases/download/1.1.0/okmock_1.1.0_Darwin_x86_64.tar.gz"
+      sha256 "ad7791eb289cea8fb9022c1f8cd8a34a5c83e72576f6008cea4d5066d894cdba"
+    end
   end
 
   on_linux do
